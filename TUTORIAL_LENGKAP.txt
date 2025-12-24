@@ -1,0 +1,370 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║              🎮 RPG GAME - PyQt5 DESKTOP APPLICATION 🎮                      ║
+║                         Panduan Lengkap & Tutorial                           ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 1: INSTALASI & MENJALANKAN APLIKASI                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+METODE A (Paling Mudah - Recommended):
+  1. Buka folder: c:\xampp\htdocs\project
+  2. Double-click: run_game.bat
+  3. Tunggu instalasi selesai
+  4. Game terbuka otomatis! ✓
+
+METODE B (Jika Metode A tidak berfungsi):
+  1. Buka Command Prompt / PowerShell
+  2. Ketik:
+     cd c:\xampp\htdocs\project
+     pip install PyQt5
+     python game_gui.py
+
+METODE C (Build Executable Standalone .exe):
+  1. pip install cx_Freeze
+  2. python build_exe.py build
+  3. File .exe ada di folder: dist/RPGGame.exe
+  4. Double-click .exe untuk jalankan tanpa Python!
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 2: MEMBUAT KARAKTER BARU                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Saat pertama kali membuka aplikasi:
+
+1. Klik tombol "New Game" (kiri atas)
+2. Muncul dialog "Create Character"
+3. Masukkan nama karakter (contoh: "Hero", "Warrior", etc)
+4. Pilih Class:
+   • WARRIOR   = HP Tinggi (120), ATK Rendah (12)
+              Skills: Slash, Shield Bash
+   • MAGE      = HP Rendah (80), ATK Tinggi (18)
+              Skills: Fireball, Ice Spike
+   • ARCHER    = Balanced (100 HP, 15 ATK)
+              Skills: Arrow Shot, Multi Shot
+5. Klik "Create" → Karakter dibuat! ✓
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 3: MEMAHAMI INTERFACE                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+LEFT PANEL (Kiri):
+  • New Game / Load Game / Save Game    → Manage save
+  • Character Stats                     → HP, Mana, Level, Gold
+  • Action Buttons:
+    - 🌲 Explore Forest                → Cari items, bertemu monster
+    - ⛏️ Explore Cave                  → Cari ores, bertemu monster  
+    - ⛰️ Explore Mountain              → Cari materials spesial
+    - 🏰 Enter Dungeon                 → Battle monster tier tinggi
+
+RIGHT PANEL (Tab - Kanan):
+  • Inventory                           → Items, Potions, Materials, Equipment
+  • Shop                                → Belanja equipment & potions
+  • Crafting                            → Craft item dari materials
+  • Log                                 → History game
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 4: GAMEPLAY - EXPLORATION MODE                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Klik salah satu tombol explore (Forest/Cave/Mountain):
+
+Setiap kali explore, ada 4 kemungkinan outcome:
+
+┌──────────────────────────────────────────────────────────────────┐
+│ A. "You found something!"                                        │
+│    → Dapat random item (materials)                              │
+│    → Disimpan otomatis di tab Inventory → Materials            │
+│                                                                  │
+│ B. "You found a small treasure!"                                │
+│    → Dapat 5-20 gold                                            │
+│    → Gold langsung ditambah (lihat di Stats Panel)             │
+│                                                                  │
+│ C. "A wild monster appear!"                                     │
+│    → Monster encounter!                                          │
+│    → Battle window terbuka (lihat STEP 5)                       │
+│                                                                  │
+│ D. "You fell into a trap and lost some health."                │
+│    → Ambil 5-15 damage                                          │
+│    → HP berkurang (lihat health bar)                            │
+└──────────────────────────────────────────────────────────────────┘
+
+Tips:
+  • Forest  → Dapat: Wooden Stick, Herbs, Berries, Mushrooms, Stone
+  • Cave    → Dapat: Iron Ore, Crystal Shard, Bat Wing, Gemstone
+  • Mountain→ Dapat: Eagle Feather, Goat Horn, Yeti Fur, Flower
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 5: BATTLE SYSTEM (Turn-based Combat)                      │
+└─────────────────────────────────────────────────────────────────┘
+
+Saat bertemu monster, Battle Window terbuka:
+
+TOP SECTION:
+  • Kiri: Player HP Bar + Your Stats
+  • Kanan: Monster HP Bar + Monster Stats
+  • Tengah: Battle Log (history serangan)
+
+BOTTOM SECTION - 4 Action Buttons:
+
+1️⃣ ATTACK:
+   • Lakukan serangan normal
+   • Damage = Random antara 0 sampai ATK stat
+   • Monster akan membalas serang (50% chance critical)
+   • Setelah serangan, Mana regenerate +5
+
+2️⃣ SKILL:
+   • Gunakan skill class-specific (butuh Mana)
+   • Warrior: Slash (20 DMG), Shield Bash (stun 2 turn)
+   • Mage: Fireball (35 DMG), Ice Spike (freeze 2 turn)
+   • Archer: Arrow Shot (18 DMG), Multi Shot (bleed 2 turn)
+   
+   Langkah:
+   a. Klik "Skill"
+   b. Pilih skill (perlu cukup Mana)
+   c. Skill dieksekusi, monster balas serang
+   d. Status effect diterapkan jika ada
+
+3️⃣ POTION:
+   • Gunakan potion dari inventory untuk heal/mana
+   • Langkah:
+     a. Klik "Potion"
+     b. Pilih potion dari list
+     c. Effect langsung (heal/mana restore)
+   • Monster masih bisa serang setelah Anda pakai potion
+
+4️⃣ FLEE:
+   • Coba kabur dari battle
+   • 50% chance berhasil → Battle selesai
+   • 50% chance gagal → Monster serang Anda, tetap di battle
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 6: BATTLE OUTCOMES                                         │
+└─────────────────────────────────────────────────────────────────┘
+
+VICTORY ✓:
+  • Monster HP = 0
+  • Anda dapat:
+    - XP (exp untuk naik level)
+    - GOLD (uang untuk belanja)
+    - Loot (random item dari monster)
+  • Floor bertambah +1
+  • Game otomatis di-save
+
+DEFEAT ✗:
+  • Your HP = 0
+  • Anda akan di-revive tapi dengan penalty:
+    - Kehilangan 1-3 item random
+    - Kehilangan 1-3 potion random
+    - Kehilangan 15-30% gold
+    - Level berkurang 1
+  • HP & Mana restore ke max setelah revive
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 7: INVENTORY MANAGEMENT                                    │
+└─────────────────────────────────────────────────────────────────┘
+
+Buka tab "Inventory" (kanan):
+
+ITEMS TAB:
+  • Equipment yang belum dipakai
+  • Doubleclick untuk equip ke slot
+  • Dapat bonus stat saat di-equip
+
+POTIONS TAB:
+  • Consumable items (healing, mana restore)
+  • Format: [Nama Potion] x[Quantity]
+  • Gunakan saat di battle atau di kota
+
+MATERIALS TAB:
+  • Bahan crafting (dari exploration)
+  • Gunakan untuk craft item di Crafting menu
+  • Jumlah tergantung dari exploration hasil
+
+EQUIPMENT TAB:
+  • Slot equipment yang sedang dipakai:
+    - Weapon (sword, bow, staff)
+    - Offhand (shield, etc)
+    - Armor
+    - Helmet, Boots, Ring, Accessory
+  • Lihat stat bonus dari equipment
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 8: CRAFTING SYSTEM                                         │
+└─────────────────────────────────────────────────────────────────┘
+
+Buka tab "Crafting":
+
+CARA CRAFT:
+
+1. Kumpulkan materials dari exploration
+2. Buka tab Crafting
+3. Lihat list recipe yang tersedia
+4. Click recipe untuk melihat requirement
+5. Jika materials cukup → Craft!
+
+EXAMPLE RECIPES:
+
+📌 Wooden Sword
+   Butuh: Wooden Stick (1), Small Stone (2)
+   Type: Equipment
+   Bonus: +8 ATK
+
+📌 Iron Sword
+   Butuh: Iron Ore (3), Small Stone (1)
+   Type: Equipment
+   Bonus: +15 ATK
+
+📌 Health Elixir
+   Butuh: Berries (3), Mushrooms (2), Herbs (2)
+   Type: Potion
+   Effect: Restore 100 HP
+
+📌 Dragon Armor
+   Butuh: Dragon Scale (5), Iron Ore (4), Demon Horn (1)
+   Type: Equipment
+   Bonus: +100 HP, +10 ATK
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 9: SHOP & TOWN                                             │
+└─────────────────────────────────────────────────────────────────┘
+
+Buka tab "Shop":
+
+EQUIPMENT SECTION:
+  • Swords, Bows, Armor, Helmets, Boots, Rings, Bracelet
+  • Doubleclick item untuk membeli
+  • Harga 15-150 gold tergantung item
+  • Ada class restriction pada beberapa item
+
+POTIONS SECTION:
+  • Healing potion (10-100 HP)
+  • Mana potion (30 mana)
+  • Full restore potion
+  • Harga 5-100 gold
+
+TIPS MEMBELI:
+  • Prioritas: Buy Potions first (butuh untuk battle)
+  • Buy Equipment sesuai class Anda
+  • Check gold sebelum membeli
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 10: PROGRESSION & LEVELING UP                              │
+└─────────────────────────────────────────────────────────────────┘
+
+LEVELING SYSTEM:
+
+XP Earned:
+  • Dari battle monsters
+  • Setiap monster = 5-110 XP (tergantung tier)
+
+Level Up:
+  • Kumpulkan XP hingga mencapai threshold
+  • Threshold = 100 * Level
+  • Saat level up → Stats naik:
+    - Max HP +10
+    - Max Mana +5
+    - Attack +5
+    - XP counter reset ke 0
+
+PROGRESSION TIPS:
+  1. Battle monsters level bawah dulu untuk gather XP
+  2. Explore & craft untuk dapat better equipment
+  3. Buy potions dari shop untuk sustain health
+  4. Increase level untuk unlock harder dungeons
+  5. Dungeon floor naik setiap kali menang battle
+
+┌─────────────────────────────────────────────────────────────────┐
+│ STEP 11: SAVE & LOAD GAME                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+AUTOSAVE:
+  • Game otomatis save setiap action:
+    - Setelah battle menang/kalah
+    - Setelah explore
+    - Setelah belanja
+    - Setelah craft
+  • File save: savegame.json
+
+MANUAL SAVE:
+  • Klik tombol "Save Game" (kiri atas)
+  • Konfirmasi muncul
+  • Saved! ✓
+
+LOAD GAME:
+  • Klik tombol "Load Game"
+  • Jika ada save file → karakter loaded
+  • Jika tidak ada → warning message
+
+NEW GAME:
+  • Klik tombol "New Game"
+  • Buat karakter baru (old save akan overwrite)
+
+┌─────────────────────────────────────────────────────────────────┐
+│ TIPS & TRICKS 💡                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+✓ Efficient Grinding:
+  1. Explore area yang cocok untuk level Anda
+  2. Collect materials untuk craft
+  3. Sell crafted items untuk gold (future feature)
+  4. Buy better equipment
+  5. Enter dungeon untuk get stronger
+
+✓ Battle Strategy:
+  • Warrior: Use Shield Bash untuk stun, heal dengan potion
+  • Mage: Maximize damage dengan Fireball/Ice Spike
+  • Archer: Balance damage dan mobility
+
+✓ Resource Management:
+  • Jangan spend gold sembarangan
+  • Craft item sendiri lebih cost-effective
+  • Keep 2-3 potions untuk emergency
+
+✓ Exploration Tips:
+  • Forest → easy monsters, bahan pemula
+  • Cave → medium monsters, ore materials
+  • Mountain → harder, special items
+  • Dungeon → boss-tier monsters, terbaik
+
+┌─────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+❌ "PyQt5 not found" error
+✓ Solusi: pip install PyQt5
+
+❌ "contoh.py not found" error
+✓ Solusi: Pastikan contoh.py ada di folder yang sama dengan game_gui.py
+
+❌ Battle window tidak muncul
+✓ Solusi: Reload aplikasi, coba explore lagi
+
+❌ Game crash saat crafting
+✓ Solusi: Check materials apakah cukup, lihat error di console
+
+❌ Save file corrupt
+✓ Solusi: Hapus savegame.json, buat new game
+
+┌─────────────────────────────────────────────────────────────────┐
+│ NEXT STEPS (Future Enhancements)                               │
+└─────────────────────────────────────────────────────────────────┘
+
+Bisa dikembangkan dengan:
+  • Sell items ke shop
+  • Quest system
+  • Boss battles dengan HP besar
+  • Multiplayer mode
+  • Character customization
+  • Sound effects & music
+  • Better graphics/animations
+  • Leaderboard
+  • More classes & skills
+
+═════════════════════════════════════════════════════════════════════════════════
+
+                   🎮 SELAMAT BERMAIN! HAPPY GAMING! 🎮
+
+═════════════════════════════════════════════════════════════════════════════════

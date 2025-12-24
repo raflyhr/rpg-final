@@ -1,0 +1,41 @@
+{
+  "name": "ya",
+  "klass": "Mage",
+  "health": 9,
+  "max_health": 80,
+  "mana": 40,
+  "max_mana": 50,
+  "attack": 18,
+  "xp": 60,
+  "level": 1,
+  "floor": 5,
+  "inventory": [],
+  "potions": {},
+  "materials": {},
+  "gold": 193,
+  "skills": [
+    {
+      "name": "Fireball",
+      "damage": 35,
+      "mana_cost": 15,
+      "Status_effect": "Burned",
+      "effect_duration": 2
+    },
+    {
+      "name": "Ice Spike",
+      "damage": 25,
+      "mana_cost": 10,
+      "Status_effect": "frozen",
+      "effect_duration": 2
+    }
+  ],
+  "equipment": {
+    "weapon": null,
+    "offhand": null,
+    "armor": null,
+    "helmet": null,
+    "boots": null,
+    "ring": null,
+    "accessory": null
+  }
+}
